@@ -4,6 +4,8 @@ from sentence_transformers import SentenceTransformer
 import google.generativeai as genai
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
+import uvicorn
+
 
 # ---- Setup ----
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
@@ -157,3 +159,7 @@ def rank(payload: dict):
         "authenticity":0.2
     })
     return run_pipeline(product_name, description, thresholds)
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))  # fallback for local testing
+    uvicorn.run("pipeline:app", host="0.0.0.0", port=port)
