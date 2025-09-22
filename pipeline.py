@@ -160,6 +160,6 @@ def rank(payload: dict):
     })
     return run_pipeline(product_name, description, thresholds)
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8000))  # fallback for local testing
-    uvicorn.run("pipeline:app", host="0.0.0.0", port=port)
+# if __name__ == "__main__":
+#     port = int(os.environ.get("PORT", 8000))  # fallback for local testing
+#     uvicorn.run("pipeline:app", host="0.0.0.0", port=port)
